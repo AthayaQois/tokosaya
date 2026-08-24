@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="id" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - TokoKita (Modern Dark)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- SCRIPT PROTEKSI LOGIN ADMIN -->
+    <script>
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const userRole = localStorage.getItem('userRole');
+
+        if (isLoggedIn !== 'true' || userRole !== 'admin') {
+            alert('Akses Ditolak! Halaman ini khusus untuk Admin.');
+            window.location.href = 'login.html';
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userRole');
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-black">
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar Navigation (Glassmorphic Dark Style) -->
+        <aside class="w-64 bg-slate-900/60 backdrop-blur-xl border-r border-slate-800/80 flex flex-col justify-between hidden md:flex">
+            <div>
+                <!-- Brand Logo -->
+                <div class="p-6 border-b border-slate-800/60 flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/20">
+                        TK
+                    </div>
+                    <div>
+                        <h1 class="text-base font-bold tracking-tight text-white">TokoKita</h1>
+                        <p class="text-[10px] uppercase font-semibold text-cyan-400 tracking-wider">Control Center</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="mt-6 px-3 space-y-1">
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-xl text-xs font-semibold tracking-wide">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 text-slate-400 hover:bg-slate-800/50 hover:text-white rounded-xl text-xs font-medium transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                        <span>Katalog Produk</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 text-slate-400 hover:bg-slate-800/50 hover:text-white rounded-xl text-xs font-medium transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                        <span>Pesanan Masuk</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 text-slate-400 hover:bg-slate-800/50 hover:text-white rounded-xl text-xs font-medium transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <span>Pelanggan</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Logout Button -->
+            <div class="p-4 border-t border-slate-800/60">
+                <button onclick="logoutAdmin()" class="w-full flex items-center space-x-2 px-4 py-2.5 text-xs font-medium text-rose-400 hover:bg-rose-500/10 hover:border-rose-500/20 border border-transparent rounded-xl transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                    <span>Keluar (Logout)</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="flex-1 flex flex-col overflow-y-auto">
+            
+            <!-- Top Navbar -->
+            <header class="bg-slate-900/40 backdrop-blur-md sticky top-0 z-40 px-6 py-4 flex justify-between items-center border-b border-slate-800/60">
+                <div>
+                    <h2 class="text-lg font-bold text-white tracking-wide">Ringkasan Sistem</h2>
+                    <p class="text-xs text-slate-400">Selamat datang kembali, Super Admin</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-3 bg-slate-900 border border-slate-800 rounded-full py-1.5 px-3">
+                        <div class="w-6 h-6 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-black text-xs font-black flex items-center justify-center">
+                            A
+                        </div>
+                        <span class="text-xs font-semibold text-slate-300">Admin Utama</span>
+                    </div>
+                    <button onclick="logoutAdmin()" class="md:hidden text-xs text-rose-400 border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 rounded-lg">
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <main class="p-6 space-y-6">
+                
+                <!-- Stat Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold uppercase text-slate-400 tracking-wider">Pendapatan Total</span>
+                            <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">+12.5%</span>
+                        </div>
+                        <p class="text-2xl font-bold text-white mt-3 tracking-tight">Rp 679.849.000</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Omset penjualan bulan ini</p>
+                    </div>
+
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold uppercase text-slate-400 tracking-wider">Pesanan Masuk</span>
+                            <span class="text-[10px] font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded-full">4 Aktif</span>
+                        </div>
+                        <p class="text-2xl font-bold text-white mt-3 tracking-tight">18 Pesanan</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Perlu tindakan verifikasi</p>
+                    </div>
+
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold uppercase text-slate-400 tracking-wider">Total Katalog</span>
+                            <span class="text-[10px] font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded-full">5 Item</span>
+                        </div>
+                        <p class="text-2xl font-bold text-white mt-3 tracking-tight">5 Unit Ready</p>
+                        <p class="text-[11px] text-slate-500 mt-1">3 PC Gaming, 2 Workstation</p>
+                    </div>
+
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold uppercase text-slate-400 tracking-wider">Pengguna Aktif</span>
+                            <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">+8 Hari Ini</span>
+                        </div>
+                        <p class="text-2xl font-bold text-white mt-3 tracking-tight">142 Member</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Terverifikasi di database</p>
+                    </div>
+                </div>
+
+                <!-- Table Section -->
+                <div class="bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden">
+                    <div class="p-5 border-b border-slate-800/80 flex justify-between items-center">
+                        <div>
+                            <h3 class="font-bold text-white text-sm tracking-wide">Transaksi & Assembly PC Terbaru</h3>
+                            <p class="text-xs text-slate-400">Daftar pesanan rakitan PC dan laptop high-end</p>
+                        </div>
+                        <button class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-xs px-4 py-2 rounded-xl transition shadow-lg shadow-cyan-500/20">
+                            + Tambah Produk
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900/80 text-slate-400 font-semibold uppercase tracking-wider border-b border-slate-800">
+                                <tr>
+                                    <th class="px-6 py-3.5">ID Order</th>
+                                    <th class="px-6 py-3.5">Pelanggan</th>
+                                    <th class="px-6 py-3.5">Item Produk</th>
+                                    <th class="px-6 py-3.5">Nilai Transaksi</th>
+                                    <th class="px-6 py-3.5">Status Rakit/Kirim</th>
+                                    <th class="px-6 py-3.5 text-right">Opsi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/60 text-slate-300">
+                                <tr class="hover:bg-slate-800/30 transition">
+                                    <td class="px-6 py-4 font-mono text-cyan-400 font-semibold">#TK-9021</td>
+                                    <td class="px-6 py-4 font-medium text-white">Budiono Siregar</td>
+                                    <td class="px-6 py-4 text-slate-400">WORKSTATION FULLSET</td>
+                                    <td class="px-6 py-4 font-semibold text-white">Rp 301.000.000</td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                                            Proses Rakit
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-xs text-slate-400 hover:text-cyan-400 font-medium">Kelola</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/30 transition">
+                                    <td class="px-6 py-4 font-mono text-cyan-400 font-semibold">#TK-9020</td>
+                                    <td class="px-6 py-4 font-medium text-white">Siti Yanto</td>
+                                    <td class="px-6 py-4 text-slate-400">PC 200 JUTAKS</td>
+                                    <td class="px-6 py-4 font-semibold text-white">Rp 218.788.010</td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                            Selesai
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-xs text-slate-400 hover:text-cyan-400 font-medium">Kelola</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/30 transition">
+                                    <td class="px-6 py-4 font-mono text-cyan-400 font-semibold">#TK-9019</td>
+                                    <td class="px-6 py-4 font-medium text-white">Andi Wijayanto</td>
+                                    <td class="px-6 py-4 text-slate-400">PC 160 JUTAKS</td>
+                                    <td class="px-6 py-4 font-semibold text-white">Rp 160.849.000</td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                            Pengiriman
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-xs text-slate-400 hover:text-cyan-400 font-medium">Kelola</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Footer -->
+            <footer class="mt-auto border-t border-slate-800/60 py-4 text-center text-xs text-slate-500">
+                <p>TokoKita Management Platform &copy; 2026. Protected System.</p>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>
